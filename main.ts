@@ -32,13 +32,16 @@ function countWords(text: string): number {
   return text.trim().split(/\s+/).filter((part) => part.length > 0).length;
 }
 
-function validateLine(text: string): void {
+function checkShape(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be blank");
   }
   if (/[\r\n]/.test(text)) {
     throw new Error("entry must be a single line");
   }
+}
+
+function checkLimits(text: string): void {
   const words = countWords(text);
   if (words < MIN_WORDS || words > MAX_WORDS) {
     throw new Error(
@@ -50,6 +53,11 @@ function validateLine(text: string): void {
       `entry must be at most ${MAX_CHARS} characters; this one is ${text.length}`,
     );
   }
+}
+
+function validateLine(text: string): void {
+  checkShape(text);
+  checkLimits(text);
 }
 
 function outputFile(): string {
